@@ -40,28 +40,65 @@ Stessa cosa per le piastre, con un **id stabile** e l'elenco dei telai compatibi
 }
 ```
 
-## Telai da considerare
+## Decisioni prese
 
-Le misure vanno **verificate** su schede tecniche o con rilievi. Questa è solo la lista dei candidati.
+| Tema | Decisione |
+|---|---|
+| Telai del primo rilascio | **MS** e **VZ**; poi, se possibile, **FM-A** e **Super FM** |
+| Interfaccia | **React** (con TypeScript e Vite) |
+| Pubblico | Uso interno del **club** |
+| Mobile | Non serve subito: si progetta per desktop, senza precludere il mobile |
 
-| Telaio | Tipo | Priorità proposta |
+## Telai: dati ufficiali Tamiya
+
+Dalla [guida ai telai Tamiya](https://tamiya.com/english/cms/mini4wd_chassis_select.html). Tamiya avverte
+che le misure cambiano con gomme e rulli.
+
+| Telaio | Motore | Lunghezza | Larghezza | Passo | Carreggiata ant. / post. | Altezza da terra | Peso |
+|---|---|---|---|---|---|---|---|
+| MS | centrale, doppio albero | 152 mm | 92 mm | 80 mm | 67 / 69 mm | 4 mm | 124,7 g |
+| VZ | posteriore | 158 mm | 98 mm | 80 mm | 59,5 / 65,5 mm | 2,5 mm | 108,3 g |
+| FM-A | anteriore | 150 mm | 97 mm | 83 mm | 60 mm | 2,5 mm | 71 g |
+| Super FM | anteriore | 144 mm | 90 mm | 83 mm | 64 mm | 5,5 mm | 117,2 g |
+
+Note:
+- Alcuni blog riportano valori diversi (es. FM-A lungo 156 mm, Super FM con passo 84 mm): usiamo i dati Tamiya.
+- FM-A e Super FM hanno lo stesso passo (83 mm) e motore anteriore: si possono fare insieme.
+- Da fonti giapponesi: le viti dei fianchi del VZ (tra ruota anteriore e stay laterale) sono nella stessa
+  posizione di quelle dell'FM-A, e la viteria del paraurti anteriore FM-A è uguale a quella dell'MA.
+
+## Da dove prendere le misure
+
+**Il problema:** in rete si trovano facilmente le misure d'insieme (sopra), ma **non le coordinate dei fori**
+di telai e piastre, che sono il cuore del configuratore. Né Tamiya né i siti consultati pubblicano disegni
+quotati, file DXF o SVG. Le wiki giapponesi (atwiki "ミニ四駆改造マニュアル") descrivono le posizioni dei fori
+solo a parole.
+
+Fonti trovate:
+
+| Fonte | Cosa dà | Limiti |
 |---|---|---|
-| MS / MS rinforzato | doppio albero, motore centrale | 1: c'è già il riferimento |
-| MA | doppio albero | 1 |
-| VZ | motore posteriore | 2 |
-| AR | motore posteriore | 2 |
-| FM-A | motore anteriore | 2 |
-| Super II | motore posteriore, classico | 3 |
-| Super TZ-X | motore posteriore, classico | 3 |
-| Super-XX / Super-X | motore posteriore, classico | 3 |
+| Guida telai Tamiya | Misure d'insieme ufficiali | Niente fori |
+| Wiki e blog giapponesi (atwiki, maskichi, miniyonfan) | Descrizioni dei fori, confronti tra telai | Niente coordinate |
+| Modelli 3D della community (Thingiverse, Cults3D, MyMiniFactory: telaio MS, licenza CC BY-SA su Cults3D) | Geometria misurabile in un programma CAD | Precisione da verificare; solo MS; serve rispettare la licenza (attribuzione, stessa licenza per i derivati) |
+| Schede prodotto delle piastre (Tamiya USA, rivenditori) | Ingombri e diametri dei rulli supportati | Niente fori |
 
-Domanda: partiamo da **MS + MA** (stessa famiglia, cambia poco) o da **MS + un motore posteriore**
-(per mettere alla prova il modello dati fin da subito)?
+**Proposta:** strategia mista, con il club come risorsa.
+
+1. **Misure d'insieme e passo**: dai dati Tamiya (già raccolti).
+2. **Fori e contorni**: **scansione 1:1** dei pezzi reali su scanner piano a 600 dpi, con un righello
+   nella scansione per tarare la scala, poi ricalco in Inkscape → SVG → JSON. Controllo a campione col calibro.
+   Un pomeriggio al club con i telai e le piastre di tutti dovrebbe bastare per i 4 telai e 15-20 piastre.
+3. **Modelli 3D della community**: come verifica incrociata, non come fonte principale.
+4. Nel file di ogni telaio e piastra si annota **la fonte e chi ha misurato**, con un livello di confidenza.
+
+Per facilitare il punto 2 conviene costruire presto un piccolo **strumento di importazione**: si carica l'SVG
+ricalcato, si indicano due punti noti per la scala, e lo strumento estrae contorno e fori nel formato dati.
 
 ## Funzioni: perimetro
 
 ### MVP
-- Scelta del telaio, all'avvio e dal pannello laterale. Cambiare telaio con piastre già montate va gestito (avviso, o tentativo di riposizionarle sugli stessi fori).
+- Scelta del telaio (MS, VZ; poi FM-A, Super FM), all'avvio e dal pannello laterale. Cambiare telaio con piastre già montate va gestito (avviso, o tentativo di riposizionarle sugli stessi fori).
 - Catalogo piastre filtrato per telaio, con ricerca.
 - Disegno vista dall'alto, griglia millimetrata, zoom e pan.
 - Aggiungi, sposta, ruota, specchia, duplica, elimina una piastra.
@@ -87,13 +124,13 @@ Domanda: partiamo da **MS + MA** (stessa famiglia, cambia poco) o da **MS + un m
 - **Editor dei dati**: una pagina per tracciare un telaio o una piastra nuovi partendo da una foto o da un SVG, così il catalogo cresce senza scrivere codice.
 - **Regolamenti selezionabili**: Tamiya standard, open, gare di club con limiti propri.
 
-## Proposta tecnica (da decidere)
+## Proposta tecnica
 
 | Tema | Proposta | Perché |
 |---|---|---|
 | Linguaggio | TypeScript | La geometria è delicata: i tipi aiutano |
 | Build | Vite | Veloce, sito statico, nessun server |
-| UI | Svelte oppure React | Svelte è più leggero, React ha più librerie. Da scegliere |
+| UI | React | Deciso |
 | Disegno | SVG, 1 unità = 1 mm | Come il riferimento: preciso, stampabile, facile da esportare |
 | Geometria | Modulo puro, separato dalla UI, con test (Vitest) | Ritagli, distanze, ingombro, aggancio sono la parte dove gli errori costano |
 | Dati | JSON in `data/telai/` e `data/piastre/`, validati con uno schema | Aggiungere un telaio non richiede codice |
@@ -117,11 +154,9 @@ docs/
 
 ## Domande aperte
 
-1. **Pubblico**: uso personale, il team di un club o un sito pubblico? Cambia quanto curare la grafica e se serve un backend per i setup condivisi.
-2. **Dispositivi**: in pista si usa il telefono. L'MVP deve funzionare bene su mobile da subito?
-3. **Telai del primo rilascio**: quali, e in che ordine?
-4. **Misure**: chi le raccoglie e da dove (schede Tamiya, calibro, scansione)? È la parte più lunga del progetto.
-5. **Catalogo piastre**: partiamo da poche piastre comuni (10–15) o puntiamo subito al catalogo completo?
-6. **Marchi**: nome e grafica del progetto vanno tenuti indipendenti da Tamiya e dal sito di riferimento. Hai già un nome in mente?
-7. **Stack UI**: Svelte o React? Hai preferenze o vincoli (per esempio riuso di competenze nel team)?
-8. **Lingue**: solo italiano, o italiano + inglese fin da subito?
+1. **Scansione al club**: c'è uno scanner piano disponibile e qualcuno che porta i telai MS, VZ, FM-A e Super FM?
+2. **Catalogo piastre**: quali 15-20 piastre usa di più il club? Una lista dai soci ci darebbe le priorità.
+3. **Nome del progetto**: da tenere indipendente da Tamiya e dal sito di riferimento.
+4. **Lingue**: solo italiano, o italiano + inglese fin da subito?
+5. **Pubblicazione**: dove lo ospitiamo per il club (GitHub Pages va bene)?
+6. **Regolamento**: il club corre con il regolamento Tamiya standard o con regole proprie (es. limiti diversi)?

@@ -4,6 +4,7 @@ Configuratore web per Mini 4WD, **in italiano**, per progettare il setup di stay
 su diversi telai, con controllo delle misure da regolamento (larghezza 105 mm, lunghezza 165 mm).
 
 > Stato: **fase di brainstorming**. Non c'è ancora codice applicativo.
+> Decisi: telai MS e VZ (poi FM-A e Super FM), React, uso per il club, desktop prima del mobile.
 
 ## Documenti
 
