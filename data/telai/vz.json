@@ -1,0 +1,26 @@
+{
+  "id": "vz",
+  "nome": "VZ",
+  "motore": "posteriore",
+  "misure": {
+    "lunghezza": 158,
+    "larghezza": 98,
+    "passo": 80,
+    "carreggiataAnt": 59.5,
+    "carreggiataPost": 65.5,
+    "altezzaDaTerra": 2.5,
+    "peso": 108.3
+  },
+  "sagoma": {
+    "stato": "provvisoria",
+    "contorno": [
+      [-20, -79], [20, -79], [24, -73], [24, 73], [20, 79], [-20, 79], [-24, 73], [-24, -73]
+    ]
+  },
+  "fori": [],
+  "fonte": {
+    "misure": "Tamiya, guida ai telai (https://tamiya.com/english/cms/mini4wd_chassis_select.html)",
+    "sagoma": "Segnaposto: rettangolo smussato lungo quanto il telaio, in attesa delle scansioni",
+    "misuratoDa": null
+  }
+}

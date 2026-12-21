@@ -1,0 +1,26 @@
+{
+  "id": "ms",
+  "nome": "MS",
+  "motore": "centrale",
+  "misure": {
+    "lunghezza": 152,
+    "larghezza": 92,
+    "passo": 80,
+    "carreggiataAnt": 67,
+    "carreggiataPost": 69,
+    "altezzaDaTerra": 4,
+    "peso": 124.7
+  },
+  "sagoma": {
+    "stato": "provvisoria",
+    "contorno": [
+      [-22, -76], [22, -76], [26, -70], [26, 70], [22, 76], [-22, 76], [-26, 70], [-26, -70]
+    ]
+  },
+  "fori": [],
+  "fonte": {
+    "misure": "Tamiya, guida ai telai (https://tamiya.com/english/cms/mini4wd_chassis_select.html)",
+    "sagoma": "Segnaposto: rettangolo smussato lungo quanto il telaio, in attesa delle scansioni",
+    "misuratoDa": null
+  }
+}
