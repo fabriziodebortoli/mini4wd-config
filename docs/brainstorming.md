@@ -44,10 +44,12 @@ Stessa cosa per le piastre, con un **id stabile** e l'elenco dei telai compatibi
 
 | Tema | Decisione |
 |---|---|
-| Telai del primo rilascio | **MS** e **VZ**; poi, se possibile, **FM-A** e **Super FM** |
+| Telai del primo rilascio | **MS** e **VZ**; poi, se possibile, **FM-A**, **Super FM** e **MA** |
 | Interfaccia | **React** (con TypeScript e Vite) |
 | Pubblico | Uso interno del **club** |
 | Mobile | Non serve subito: si progetta per desktop, senza precludere il mobile |
+| Regolamento | Il club usa il **regolamento ufficiale Tamiya** (larghezza max 105 mm, lunghezza max 165 mm) |
+| Riservatezza | Il repository è pubblico: dei soci si scrivono **solo le iniziali** (es. "F.D."), mai nomi completi |
 
 ## Telai: dati ufficiali Tamiya
 
@@ -90,7 +92,7 @@ Fonti trovate:
    nella scansione per tarare la scala, poi ricalco in Inkscape → SVG → JSON. Controllo a campione col calibro.
    Un pomeriggio al club con i telai e le piastre di tutti dovrebbe bastare per i 4 telai e 15-20 piastre.
 3. **Modelli 3D della community**: come verifica incrociata, non come fonte principale.
-4. Nel file di ogni telaio e piastra si annota **la fonte e chi ha misurato**, con un livello di confidenza.
+4. Nel file di ogni telaio e piastra si annota **la fonte e chi ha misurato** (solo iniziali), con un livello di confidenza.
 
 Per facilitare il punto 2 conviene costruire presto un piccolo **strumento di importazione**: si carica l'SVG
 ricalcato, si indicano due punti noti per la scala, e lo strumento estrae contorno e fori nel formato dati.
@@ -154,9 +156,8 @@ docs/
 
 ## Domande aperte
 
-1. **Scansione al club**: c'è uno scanner piano disponibile e qualcuno che porta i telai MS, VZ, FM-A e Super FM?
+1. **Scansione al club**: FM-A, Super FM e MA li scansiona Fabry con il suo scanner. Chi porta MS e VZ?
 2. **Catalogo piastre**: quali 15-20 piastre usa di più il club? Una lista dai soci ci darebbe le priorità.
 3. **Nome del progetto**: da tenere indipendente da Tamiya e dal sito di riferimento.
 4. **Lingue**: solo italiano, o italiano + inglese fin da subito?
 5. **Pubblicazione**: dove lo ospitiamo per il club (GitHub Pages va bene)?
-6. **Regolamento**: il club corre con il regolamento Tamiya standard o con regole proprie (es. limiti diversi)?

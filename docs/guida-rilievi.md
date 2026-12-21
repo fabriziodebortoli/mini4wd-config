@@ -98,6 +98,9 @@ Per ogni **piastra** bastano: lunghezza, larghezza, distanza tra i due fori più
 
 Tre misure buone valgono più di dieci frettolose: misura ogni quota due volte.
 
+Nel campo "Rilevato da" scrivi **solo le iniziali** (es. `F.D.`): il repository è pubblico, quindi
+niente nomi e cognomi dei soci, né nei file né nei messaggi di commit.
+
 ## 6. Nomi dei file
 
 ```
